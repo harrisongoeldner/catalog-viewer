@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Catalog Viewer</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+        <link rel="stylesheet" href="./css/styles.css" />
+        <link rel="icon" type="image/x-icon" href="./img/favicon-32x32.png">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+        <script src="./js/script.js" defer></script>
+    </head>
+    
+    <body>
+        <header class="border-bottom mb-4 py-3">
+            <div class="container d-flex flex-wrap justify-content-between align-items-start">
+                <div>
+                    <div class="site-title d-flex align-items-center gap-3">
+                        <h1 class="h3 fw-bold"><span class="accent-text text-primary">Catalog</span> Viewer</h1>
+                        <img src="./img/icon.png" alt="Site Icon" width="30">
+                    </div>
+                    <p class="text-muted">Assignment 2</p>
+                </div>
+                
+                <div class="d-flex gap-2 pt-2 align-items-center">
+                    <span class="badge rounded-pill bg-secondary">JavaScript</span>
+                    <span class="badge rounded-pill bg-secondary">CSV</span>
+                    <span class="badge rounded-pill bg-secondary">Bootstrap</span>
+                </div>
+            </div>            
+        </header>
+        
+        <main class="container">
+            <section>
+                <div class="row gy-2">
+                    <div class="col-lg-6 col-md-12">
+                        <label for="fileInput" class="form-label">Upload CSV</label>
+                        <input type="file" id="fileInput" class="form-control" accept=".csv">
+                    </div>
+                    
+                    <div class="col-lg-2 col-md-4">
+                        <label for="typeSelect" class="form-label">Type</label>
+                        <select id="typeSelect" class="form-select">
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-lg-2 col-md-4">
+                        <label for="genreSelect" class="form-label">Genre</label>
+                        <select id="genreSelect" class="form-select">
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-lg-2 col-md-4">
+                        <label for="sortSelect" class="form-label">Sort</label>
+                        <select id="sortSelect" class="form-select">
+                            <option value="none">None</option>
+                            <option value="yearDesc">Year (new → old)</option>
+                            <option value="yearAsc">Year (old → new)</option>
+                            <option value="ratingDesc">Rating (high → low)</option>
+                            <option value="ratingAsc">Rating (low → high)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="text-end mt-3">
+                    <small class="text-muted" id="fileInputHelper">Upload a CSV to begin.</small>
+                </div>
+            </section>
+            
+            <section class="mt-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="text-primary fw-bold mb-3">Results</h4>
+                    <small id="itemCount">0 items</small>
+                </div>
+                
+                <div id="catalogContainer" class="row">
+                    <div class="col-12 text-center py-5">
+                        <p class="h3 text-muted fw-bold">No matching items</p>
+                        <p class="text-secondary">Try adjusting your filter, or sort.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="modal fade" id="itemModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalTitle">Modal title</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                            <div class="modal-body">
+                                <div class="mb-4 small">
+                                    <div><b>Type:</b> <span id="modalType"></span></div>
+                                    <div><b>Author:</b> <span id="modalAuthor"></span></div>
+                                    <div><b>Genre:</b> <span id="modalGenre"></span></div>
+                                    <div><b>Year:</b> <span id="modalYear"></span></div>
+                                    <div><b>Rating:</b> <span id="modalRating"></span></div>
+                                </div>
+                                <p id="modalDescription"></p>
+                            </div>
+                            
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </main>
+        
+        <footer class="border-top my-3">
+            <div class="container">
+                <div class="d-flex justify-content-between text-muted row pt-4">
+                    <div class="col-md-8">
+                        <p><b>CMPT 272 - Assignment 2 (HTML, CSS, and JS).</b></p>
+                        <p>©2026 Harrison Goeldner. All rights reserved.</p>
+                    </div>  
+                    <div class="col-md-4">
+                        <p>Last Updated: March 1, 2026</p>
+                        <button id="themeToggleBtn" class="btn btn-sm btn-outline-secondary">☀️ Light Mode</button>
+                    </div> 
+                    
+                </div>
+            </div>
+        </footer>
+    </body>
+    
+</html>
